@@ -1,4 +1,3 @@
-import async from "async";
 import { join } from "path";
 
 /**
@@ -47,25 +46,26 @@ class EventsManager {
 	 * @param data        Params to pass to the listeners.
 	 */
 	fire(eventName, data) {
-		// variable to store listener response data
-		let responseData = data;
+		const listeners = this.events.get(eventName) ?? [];
 
-		// build a new promise and return them
 		return new Promise((resolve) => {
-			// if there is no listeners for the event finish the promise now
-			if (!this.events.has(eventName)) {
-				resolve(responseData);
+			if (listeners.length === 0) {
+				resolve(data);
+				return;
 			}
 
-			// execute the listeners async in series
-			async.each(
-				this.events.get(eventName),
-				(listener, callback) => listener.run(this.api, responseData, callback),
-				() => {
-					// resolve the promise returning the response data
-					resolve(responseData);
-				},
-			);
+			let remaining = listeners.length;
+			const count = listeners.length;
+			for (let index = 0; index < count; index++) {
+				const listener = listeners[index];
+				let called = false;
+				listener.run(this.api, data, (error) => {
+					if (called) throw new Error("Callback was already called.");
+					called = true;
+					remaining--;
+					if (error || remaining === 0) resolve(data);
+				});
+			}
 		});
 	}
 

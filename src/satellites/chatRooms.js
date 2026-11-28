@@ -1,5 +1,3 @@
-import async from "async";
-
 class ChatRooms {
 	/**
 	 * API reference.
@@ -434,25 +432,42 @@ class ChatRooms {
 		});
 
 		return new Promise((resolve, reject) => {
-			// execute all middleware
-			async.series(jobs, (error, data) => {
-				while (data.length > 0) {
-					let thisData = data.shift();
+			let index = 0;
+			let stopped = false;
 
-					// change the new message object to the next middleware use it
-					if (thisData) {
-						newMessagePayload = thisData;
+			const next = () => {
+				while (!stopped && index < jobs.length) {
+					let synchronous = true;
+					let completed = false;
+					jobs[index++]((error, ...results) => {
+						if (completed) {
+							throw new Error("Callback was already called.");
+						}
+						completed = true;
+						if (error) {
+							stopped = true;
+							reject(error);
+							return;
+						}
+						const data = results.length > 1 ? results : results[0];
+						if (data) {
+							newMessagePayload = data;
+						}
+						if (!synchronous) {
+							next();
+						}
+					});
+					synchronous = false;
+					if (!completed) {
+						return;
 					}
 				}
-
-				// execute the next middleware
-				if (error) {
-					return reject(error);
+				if (!stopped) {
+					resolve(newMessagePayload);
 				}
+			};
 
-				// resolve the promise
-				resolve(newMessagePayload);
-			});
+			next();
 		});
 	}
 
