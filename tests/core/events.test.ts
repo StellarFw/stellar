@@ -1,4 +1,4 @@
-import { describe, beforeAll, afterAll, it, afterEach } from "vitest";
+import { describe, beforeAll, afterAll, it, afterEach, vi } from "vitest";
 
 import Engine from "../../lib/engine";
 import { expect } from "vitest";
@@ -90,6 +90,39 @@ describe("Core: Event", () => {
 		);
 
 		await expect(api.events.fire("prog", { value: "test" })).resolves.toMatchObject({ value: "test01" });
+	});
+
+	it("starts callback listeners without waiting for earlier listeners", async () => {
+		const started: number[] = [];
+		let finishFirst: () => void;
+		api.events.listener("prog", (_api, _params, next) => {
+			started.push(1);
+			finishFirst = next;
+		});
+		api.events.listener("prog", (_api, _params, next) => {
+			started.push(2);
+			next();
+		});
+
+		const data = { value: "original" };
+		const result = api.events.fire("prog", data);
+		expect(started).toEqual([1, 2]);
+		finishFirst();
+		await expect(result).resolves.toBe(data);
+	});
+
+	it("does not run listeners added during dispatch until the next event", async () => {
+		const added = vi.fn((_api, _params, next) => next());
+		let finish: () => void;
+		api.events.listener("prog", (_api, _params, next) => {
+			api.events.listener("prog", added);
+			next();
+		});
+		api.events.listener("prog", (_api, _params, next) => { finish = next; });
+		const result = api.events.fire("prog", {});
+		expect(added).not.toHaveBeenCalled();
+		finish();
+		await result;
 	});
 
 	it("reads multiple events in the same listener", () => {

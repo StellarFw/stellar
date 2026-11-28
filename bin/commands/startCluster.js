@@ -1,4 +1,3 @@
-import async from "async";
 import cluster from "cluster";
 import fs from "fs/promises";
 import isRunning from "is-running";
@@ -365,18 +364,24 @@ class ClusterManager {
 			this.writePidFile(done);
 		});
 
-		// execute the queued jobs
-		async.series(jobs, (error) => {
+		// execute the queued jobs in order
+		let index = 0;
+		const next = (error) => {
 			if (error) {
 				this.log(error, "error");
 				process.exit(1);
-			} else {
-				this.work();
-				if (typeof callback === "function") {
-					callback();
-				}
+				return;
 			}
-		});
+			if (index < jobs.length) {
+				jobs[index++](next);
+				return;
+			}
+			this.work();
+			if (typeof callback === "function") {
+				callback();
+			}
+		};
+		next();
 	}
 
 	/**

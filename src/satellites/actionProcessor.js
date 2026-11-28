@@ -1,4 +1,44 @@
-import async from "async";
+function runProcessors(processors, callback) {
+	callback = callback || (() => {});
+	const results = [];
+	let index = 0;
+	let looping = false;
+	let done = false;
+
+	function advance() {
+		looping = true;
+		while (!done && index < processors.length) {
+			const current = index++;
+			let called = false;
+			let waiting = true;
+			processors[current]((error, ...values) => {
+				if (called) {
+					throw new Error("Callback was already called.");
+				}
+				called = true;
+				waiting = false;
+				results[current] = values.length > 1 ? values : values[0];
+				if (error) {
+					done = true;
+					callback(error, results);
+				} else if (!looping) {
+					advance();
+				}
+			});
+			if (waiting) {
+				looping = false;
+				return;
+			}
+		}
+		if (!done) {
+			done = true;
+			callback(null, results);
+		}
+		looping = false;
+	}
+
+	advance();
+}
 
 /**
  * This class process an action request.
@@ -217,7 +257,7 @@ class ActionProcessor {
 			}
 		});
 
-		async.series(processors, callback);
+		runProcessors(processors, callback);
 	}
 
 	/**
@@ -243,7 +283,7 @@ class ActionProcessor {
 			}
 		});
 
-		async.series(processors, callback);
+		runProcessors(processors, callback);
 	}
 
 	/**
