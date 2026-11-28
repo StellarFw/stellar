@@ -46,8 +46,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.0
       log:
-        specifier: ^3.2.0
-        version: 3.2.0
+        specifier: ^6.3.2
+        version: 6.3.2
       mime:
         specifier: ^2.6.0
         version: 2.6.0
@@ -864,6 +864,9 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
+  duration@0.2.2:
+    resolution: {integrity: sha512-06kgtea+bGreF5eKYgI/36A6pLXggY7oR4p1pq4SmdFBn1ReOL5D8RhG64VrqfTTKNucqqtBAwEj8aB88mcqrg==}
+
   dynamic-dedupe@0.3.0:
     resolution: {integrity: sha512-ssuANeD+z97meYOqd50e04Ze5qp4bPqo8cCkI4TRjZkzAUgIDTrXV1R8QCdINpiI+hw14+rYazvTRdQrz0/rFQ==}
 
@@ -1581,8 +1584,9 @@ packages:
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
-  log@3.2.0:
-    resolution: {integrity: sha512-JDRv2YAFsBXRiYdgqbFyHgNtvr+ezLLjxG83imXJblxerzvPNWbF2DCQfKu/5M1DU9bcmDl/WMSc87RRe6y1NA==}
+  log@6.3.2:
+    resolution: {integrity: sha512-ek8NRg/OPvS9ISOJNWNAz5vZcpYacWNFDWNJjj5OXsc6YuKacfey6wF04cXz/tOJIVrZ2nGSkHpAY5qKtF6ISg==}
+    engines: {node: '>=0.12'}
 
   logform@2.7.0:
     resolution: {integrity: sha512-TFYA4jnP7PVbmlBIfhlSe+WKxs9dklXMTEGcBCIvLhE/Tn3H6Gk1norupVW7m5Cnd4bLcr08AytbyV/xj7f/kQ==}
@@ -2062,6 +2066,10 @@ packages:
   sprintf-js@1.1.3:
     resolution: {integrity: sha512-Oo+0REFV59/rz3gfJNKQiBlwfHaSESl1pcGyABQsnnIfWOFt6JNj5gCog2U6MLZ//IGYD+nA8nI+mTShREReaA==}
 
+  sprintf-kit@2.0.2:
+    resolution: {integrity: sha512-lnapdj6W4LflHZGKvl9eVkz5YF0xaTrqpRWVA4cNVOTedwqifIP8ooGImldzT/4IAN5KXFQAyXTdLidYVQdyag==}
+    engines: {node: '>=0.12'}
+
   st-formidable@1.0.18:
     resolution: {integrity: sha512-BmYMAHhF5MzS/ODYTKB9vsx1UraiP2ucleWRtFnxP2hCz3SrfUne0UwqRxKAej+nQSV3zMbEIomc/USH4rUqvg==}
     engines: {node: '>=7.0.0'}
@@ -2260,6 +2268,9 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
+  uni-global@1.0.0:
+    resolution: {integrity: sha512-WWM3HP+siTxzIWPNUg7hZ4XO8clKi6NoCAJJWnuRL+BAqyFXF8gC03WNyTefGoUXYc47uYgXxpKLIEvo65PEHw==}
 
   universalify@0.2.0:
     resolution: {integrity: sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==}
@@ -3185,6 +3196,11 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
+  duration@0.2.2:
+    dependencies:
+      d: 1.0.2
+      es5-ext: 0.10.64
+
   dynamic-dedupe@0.3.0:
     dependencies:
       xtend: 4.0.2
@@ -4000,11 +4016,15 @@ snapshots:
 
   lodash@4.18.1: {}
 
-  log@3.2.0:
+  log@6.3.2:
     dependencies:
       d: 1.0.2
+      duration: 0.2.2
       es5-ext: 0.10.64
       event-emitter: 0.3.7
+      sprintf-kit: 2.0.2
+      type: 2.7.3
+      uni-global: 1.0.0
 
   logform@2.7.0:
     dependencies:
@@ -4537,6 +4557,10 @@ snapshots:
 
   sprintf-js@1.1.3: {}
 
+  sprintf-kit@2.0.2:
+    dependencies:
+      es5-ext: 0.10.64
+
   st-formidable@1.0.18: {}
 
   stack-trace@0.0.10: {}
@@ -4750,6 +4774,10 @@ snapshots:
   underscore@1.13.8: {}
 
   undici-types@8.9.0: {}
+
+  uni-global@1.0.0:
+    dependencies:
+      type: 2.7.3
 
   universalify@0.2.0: {}
 

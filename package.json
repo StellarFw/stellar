@@ -38,7 +38,7 @@
 		"ioredis": "^5.11.1",
 		"ioredis-mock": "^8.13.1",
 		"is-running": "^2.1.0",
-		"log": "^3.2.0",
+		"log": "^6.3.2",
 		"mime": "^2.6.0",
 		"node-resque": "^9.7.1",
 		"primus": "8.0.9",
