@@ -13,10 +13,10 @@
       devShells = eachSystem (pkgs: {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            nodejs_22
-            corepack_22
-            nodePackages.typescript
-            nodePackages.typescript-language-server
+            nodejs_26
+            corepack
+            typescript
+            typescript-language-server
           ];
         };
       });

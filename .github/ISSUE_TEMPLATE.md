@@ -23,7 +23,7 @@ Remove the template from below and provide thoughtful commentary *and code sampl
 ### Running System
 
 - Stellar Version: `1.0.x`
-- Node.js Version: `6.x.x`
+- Node.js Version: `26.x.x`
 - Operating System: `(macOS Sierra, Ubuntu 16, Windows 10, etc)`
 
 ### Steps to Reproduce Your Error

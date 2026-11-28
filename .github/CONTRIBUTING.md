@@ -54,7 +54,7 @@ Hi! I'm really excited that you are interested in contributing to Stellar. Befor
 
 ## Development Setup
 
-You will need [Node.js](http://nodejs.org) in version 6 ou higher.
+You will need [Node.js](https://nodejs.org) version 26 or newer.
 
 After cloning the repo, run:
 
@@ -75,7 +75,7 @@ $ npm run build
 $ npm test
 ```
 
-> Note: Stellar is written in JavaScript ES6 with some additional features like class properties, so the source code needs to be transpiled to ES5 in order to be interpreted by the Node.Js 6 or higher.
+> Note: Stellar's TypeScript source is compiled with `npm run build`.
 
 ## Project Structure
 

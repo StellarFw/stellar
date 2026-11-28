@@ -140,9 +140,9 @@ describe("Core: Cache", () => {
 			// process the operations in parallel
 			await expect(Promise.all(jobs)).resolves.toBeDefined();
 
-			expect(api.cache.pop("testListKey")).resolves.toBe("a string");
-			expect(api.cache.pop("testListKey")).resolves.toEqual(["an array"]);
-			expect(api.cache.pop("testListKey")).resolves.toEqual({
+			await expect(api.cache.pop("testListKey")).resolves.toBe("a string");
+			await expect(api.cache.pop("testListKey")).resolves.toEqual(["an array"]);
+			await expect(api.cache.pop("testListKey")).resolves.toEqual({
 				look: "an object",
 			});
 		});

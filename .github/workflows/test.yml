@@ -14,17 +14,17 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: node
+      image: node:26
     steps:
       - uses: actions/checkout@v4
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: 26.x
       - uses: pnpm/action-setup@v3
         name: Install pnpm
         with:
-          version: 8
+          version: 9.10.0
           run_install: false
       - name: Get pnpm store directory
         shell: bash
@@ -44,12 +44,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: node
+      image: node:26
 
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [26.x]
 
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +60,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: Install pnpm
         with:
-          version: 8
+          version: 9.10.0
           run_install: false
       - name: Get pnpm store directory
         shell: bash
@@ -81,26 +81,6 @@ jobs:
         run: pnpm test
         env:
           maxMemoryAlloted: 10000
-
-  # build:
-  #   runs-on: ubuntu-latest
-  #   container:
-  #     image: node
-  #   steps:
-  #     - uses: actions/checkout@v2
-  #     - name: Use Node.js 14.x
-  #       uses: actions/setup-node@v1
-  #       with:
-  #         node-version: 14.x
-  #     - run: npm ci
-  #     - run: npm run build
-  #     - name: save cache
-  #       uses: actions/cache@v2
-  #       with:
-  #         path: |
-  #           node_modules
-  #           dist
-  #         key: ${{ runner.os }}-cache-${{ github.sha }}
 
   complete:
     permissions:

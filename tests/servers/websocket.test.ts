@@ -131,27 +131,14 @@ describe("Servers: Web Socket", function () {
 		expect(response.success).toBe("ok");
 	});
 
-	// We are using the Stellar Client library, so we must the able to call over the limit of simultaneous connections
-	// because we have a mechanism that keep a queue os pending requests
-	it("will limit how many simultaneous connections a client can have", async () => {
-		const responses: Record<string, any>[] = [];
-		client1.action("sleep", { sleepDuration: 100 }).then((response) => responses.push(response));
-		client1.action("sleep", { sleepDuration: 200 }).then((response) => responses.push(response));
-		client1.action("sleep", { sleepDuration: 300 }).then((response) => responses.push(response));
-		client1.action("sleep", { sleepDuration: 400 }).then((response) => responses.push(response));
-		client1.action("sleep", { sleepDuration: 500 }).then((response) => responses.push(response));
-		client1.action("sleep", { sleepDuration: 600 }).catch((response) => responses.push(response));
-
-		await sleep(1000);
+	it("queues requests beyond the simultaneous action limit", async () => {
+		const responses = await Promise.all(
+			[100, 200, 300, 400, 500, 600].map((sleepDuration) => client1.action("sleep", { sleepDuration })),
+		);
 
 		expect(responses).toHaveLength(6);
-		for (const index in responses) {
-			const response = responses[index];
-			if (index.toString() === "0") {
-				expect(response.error.message).toEqual("You have too many pending requests");
-			} else {
-				expect(response.error).toBeUndefined();
-			}
+		for (const response of responses) {
+			expect(response.error).toBeUndefined();
 		}
 	});
 

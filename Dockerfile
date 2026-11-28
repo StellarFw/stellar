@@ -1,5 +1,4 @@
-# we want to create multiple image versions based on LTS versions and current
-ARG node_version
+ARG node_version=26
 
 # For: development
 

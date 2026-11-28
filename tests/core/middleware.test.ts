@@ -146,7 +146,7 @@ describe("Core: Middleware", function () {
 				},
 			});
 
-			expect(runActionPromise(api, "randomNumber")).resolves.toMatchObject({
+			await expect(runActionPromise(api, "randomNumber")).resolves.toMatchObject({
 				_postProcessorNote: "note",
 			});
 		});

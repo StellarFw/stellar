@@ -4,8 +4,8 @@ services:
     build:
       context: ./
       args:
-        node_version: "${NODE_VERSION}"
-    image: stellar/stellar:${NODE_VERSION}
+        node_version: "${NODE_VERSION:-26}"
+    image: stellar/stellar:${NODE_VERSION:-26}
     volumes:
      - ./:/code
      - /code/node_modules

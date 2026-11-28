@@ -22,7 +22,7 @@
 		"dev": "rm -rf dist && ts-node-dev --transpile-only --no-deps ./src/engine",
 		"build": "rm -rf lib && ./node_modules/.bin/tsc -p tsconfig.build.json",
 		"pretest": "pnpm build",
-		"test": "vitest",
+		"test": "vitest --no-file-parallelism",
 		"coverage": "cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js",
 		"lint": "eslint src"
 	},
@@ -56,30 +56,30 @@
 		"ws": "^8.23.1"
 	},
 	"devDependencies": {
-		"@types/node": "^20.19.43",
-		"@typescript-eslint/eslint-plugin": "^6.21.0",
-		"@typescript-eslint/parser": "^6.21.0",
-		"@vitest/coverage-v8": "^3.2.7",
-		"@vitest/ui": "^3.2.7",
+		"@types/node": "^26.6.11",
+		"@typescript-eslint/eslint-plugin": "^8.74.0",
+		"@typescript-eslint/parser": "^8.74.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"@vitest/ui": "^5.1.2",
 		"axios": "^1.21.1",
 		"axios-cookiejar-support": "^5.0.5",
-		"eslint": "8.56.0",
+		"eslint": "8.57.1",
 		"eslint-config-prettier": "^9.1.2",
 		"eslint-plugin-import": "2.29.1",
 		"eslint-plugin-node": "11.1.0",
 		"eslint-plugin-prettier": "^5.5.7",
-		"eslint-plugin-unused-imports": "^3.2.0",
+		"eslint-plugin-unused-imports": "^4.4.1",
 		"prettier": "^3.10.1",
 		"tough-cookie": "^4.1.4",
 		"ts-node-dev": "^2.0.0",
 		"typescript": "^5.9.3",
-		"vite": "^6.4.4",
-		"vitest": "^3.2.7"
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2"
 	},
 	"pnpm": {
 		"overrides": {
 			"waterline-utils>qs": "^6.17.1",
-			"@typescript-eslint/typescript-estree>minimatch": "^9.0.9"
+			"@typescript-eslint/typescript-estree>minimatch": "^11.0.1"
 		}
 	},
 	"repository": {
@@ -92,7 +92,7 @@
 	},
 	"homepage": "https://stellar-framework.com",
 	"engines": {
-		"node": ">= 18.0.0"
+		"node": ">=26.0.0"
 	},
 	"bin": {
 		"stellar": "./bin/stellar"
