@@ -3,13 +3,9 @@ updates:
 - package-ecosystem: npm
   directory: "/"
   schedule:
-    interval: daily
+    interval: monthly
   open-pull-requests-limit: 10
   reviewers:
   - gil0mendes
   labels:
   - dependencies
-  ignore:
-  - dependency-name: browser_fingerprint
-    versions:
-    - 2.0.2
