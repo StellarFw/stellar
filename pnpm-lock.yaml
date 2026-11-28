@@ -49,8 +49,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
       mime:
-        specifier: ^2.6.0
-        version: 2.6.0
+        specifier: ^4.1.2
+        version: 4.1.2
       node-resque:
         specifier: ^9.7.1
         version: 9.7.1
@@ -1647,9 +1647,9 @@ packages:
     resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
     engines: {node: '>= 0.6'}
 
-  mime@2.6.0:
-    resolution: {integrity: sha512-USPkMeET31rOMiarsBNIHZKLGgvKc/LrjofAnBlOttf5ajRvqiRA8QsenbcooctK6d6Ts6aqZXBA+XbkKthiQg==}
-    engines: {node: '>=4.0.0'}
+  mime@4.1.2:
+    resolution: {integrity: sha512-ikRzZ2RwbUVDyL9SsU0f2Phcmav4yq5r8faH5ZZKHtOZrMBLnrQOrj0uvqZ5R1uQnj+RO7Wcklw/lAf81mP9LQ==}
+    engines: {node: '>=16'}
     hasBin: true
 
   minimatch@11.0.9:
@@ -4075,7 +4075,7 @@ snapshots:
     dependencies:
       mime-db: 1.52.0
 
-  mime@2.6.0: {}
+  mime@4.1.2: {}
 
   minimatch@11.0.9:
     dependencies:
