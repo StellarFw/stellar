@@ -2,7 +2,7 @@
 	"author": "Gil Mendes <gil00mendes@gmail.com>",
 	"name": "stellar-fw",
 	"description": "A modular Web framework based on actions, to create Web APIs easily",
-	"version": "1.5.2",
+	"version": "1.5.3",
 	"type": "module",
 	"main": "dist/index",
 	"types": "dist/index",

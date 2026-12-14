@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3](https://github.com/StellarFw/stellar/compare/1.5.2...1.5.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **tcp:** respond to failed file requests instead of crashing ([#307](https://github.com/StellarFw/stellar/issues/307)) ([5d64c52](https://github.com/StellarFw/stellar/commit/5d64c52eb4c4e7f851ff1fc845889ed70f1c3f2d))
+
 ## [1.5.2](https://github.com/StellarFw/stellar/compare/1.5.1...1.5.2) (2026-12-14)
 
 
