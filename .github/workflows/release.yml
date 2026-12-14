@@ -5,7 +5,8 @@ name: Release
 # the version in package.json and updates CHANGELOG.md.
 #
 # Merging the release PR creates the tag + GitHub release, and the `publish`
-# job then publishes the package to npm.
+# job then *stages* the package on npm (`npm stage publish`). Nothing is public
+# until a maintainer approves it with 2FA: `npm stage approve <stage-id>`.
 on:
   push:
     branches:
@@ -57,6 +58,11 @@ jobs:
         with:
           node-version: 26.x
           registry-url: https://registry.npmjs.org
+      # `npm stage` needs npm >= 11.20
+      - name: Update npm
+        run: |
+          npm install -g npm@^11.20.0
+          npm --version
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - run: pnpm lint
@@ -79,5 +85,20 @@ jobs:
           for required in bin/stellar lib/engine.js; do
             echo "$files" | grep -qx "$required" || { echo "::error::missing from package: $required"; exit 1; }
           done
-      - name: Publish to npm
-        run: npm publish --provenance --access public
+      - name: Stage the package on npm
+        run: npm stage publish --provenance --access public
+      - name: Explain how to approve
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          {
+            echo "### $TAG is staged on npm, not published yet"
+            echo
+            echo "Review and approve it (requires 2FA):"
+            echo
+            echo '```sh'
+            echo "npm stage list stellar-fw"
+            echo "npm stage download <stage-id>   # optional: inspect the tarball"
+            echo "npm stage approve <stage-id>"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
