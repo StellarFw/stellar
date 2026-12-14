@@ -16,7 +16,7 @@ and to keep everyone safe. It's normal all pieces of technology have
 vulnerabilities and need security patches over time. 
 
 When you find a vulnerability on stellar please send an email to 
-[general@stellar-framework.com](general@stellar-framework.com) with the 
+[gil00mendes@gmail.com](mailto:gil00mendes@gmail.com) with the 
 title "SECURITY: <short description>" and as the email, body add a long 
 description of the issues and if possible an example/steps to reproduce 
 the issues.
