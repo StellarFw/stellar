@@ -142,15 +142,20 @@ export default class WebSocketServer extends GenericServer {
 					content += d;
 				});
 				fileStream.on("end", () => {
-					response.content = content;
-					this.server.sendMessage(connection, response, connection.messageCount);
+					// this runs outside of the try/catch below, so errors must be handled here
+					try {
+						response.content = content;
+						this.sendMessage(connection, response, connection.messageCount);
+					} catch (e) {
+						this.api.log(e, "warning");
+					}
 				});
 			} else {
-				this.server.sendMessage(connection, response, connection.messageCount);
+				this.sendMessage(connection, response, connection.messageCount);
 			}
 		} catch (e) {
 			this.api.log(e, "warning");
-			this.server.sendMessage(connection, response, connection.messageCount);
+			this.sendMessage(connection, response, connection.messageCount);
 		}
 	}
 

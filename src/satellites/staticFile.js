@@ -52,38 +52,64 @@ class StaticFile {
 	 * @param counter
 	 */
 	async get(connection, callback, counter = 0) {
-		if (!connection.params.file || !this.searchPath(connection, counter)) {
-			this.sendFileNotFound(connection, this.api.config.errors.fileNotProvided(connection), callback);
-		} else {
-			let file = null;
+		const searchPath = this.searchPath(connection, counter);
+		const requestedFile = connection.params.file;
 
-			if (!path.isAbsolute(connection.params.file)) {
-				file = path.normalize(`${this.searchPath(connection, counter)}/${connection.params.file}`);
+		// the file must be a non-empty string without NUL bytes, `file` can be filled
+		// from user input (URL, query string, websocket or tcp message)
+		if (!requestedFile || typeof requestedFile !== "string" || requestedFile.includes("\0")) {
+			return this.respondFileNotFound(connection, this.api.config.errors.fileNotProvided(connection), callback);
+		}
+
+		// no more locations to look for the file
+		if (!searchPath) {
+			return this.respondFileNotFound(connection, this.api.config.errors.fileNotFound(connection), callback);
+		}
+
+		// Resolve the requested file (absolute or relative) to a normalized absolute
+		// path, this removes any '..' segment before the containment check.
+		const root = path.resolve(searchPath);
+		const file = path.resolve(root, requestedFile);
+
+		// The file must be the search location itself or live inside of it.
+		const relative = path.relative(root, file);
+		const isOutsideRoot = relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative);
+
+		if (isOutsideRoot) {
+			return this.get(connection, callback, counter + 1);
+		}
+
+		this.checkExistence(file, async (exists, truePath) => {
+			if (exists) {
+				const {
+					connection: connectionObj,
+					fileStream,
+					mime,
+					length,
+					lastModified,
+					error,
+				} = await this.sendFile(truePath, connection);
+				if (callback) {
+					callback(connectionObj, error, fileStream, mime, length, lastModified);
+				}
 			} else {
-				file = connection.params.file;
-			}
-
-			if (file.indexOf(path.normalize(this.searchPath(connection, counter))) !== 0) {
 				this.get(connection, callback, counter + 1);
-			} else {
-				this.checkExistence(file, async (exists, truePath) => {
-					if (exists) {
-						const {
-							connection: connectionObj,
-							fileStream,
-							mime,
-							length,
-							lastModified,
-							error,
-						} = await this.sendFile(truePath, connection);
-						if (callback) {
-							callback(connectionObj, error, fileStream, mime, length, lastModified);
-						}
-					} else {
-						this.get(connection, callback, counter + 1);
-					}
-				});
 			}
+		});
+	}
+
+	/**
+	 * Report a file not found to the caller.
+	 *
+	 * @param connection    Client connection object.
+	 * @param errorMessage  Error message to send.
+	 * @param callback      Callback function.
+	 */
+	respondFileNotFound(connection, errorMessage, callback) {
+		const { connection: connectionObj, error, mime, length } = this.sendFileNotFound(connection, errorMessage);
+
+		if (callback) {
+			callback(connectionObj, error, undefined, mime, length, undefined);
 		}
 	}
 
@@ -106,7 +132,11 @@ class StaticFile {
 			const fileStream = fs.createReadStream(file);
 			this.fileLogger(fileStream, connection, start, file, length);
 
-			await new Promise((resolve) => fileStream.on("open", resolve));
+			// wait until the file is open; reject if it can't be opened (e.g. EACCES)
+			await new Promise((resolve, reject) => {
+				fileStream.once("open", resolve);
+				fileStream.once("error", reject);
+			});
 			return {
 				connection,
 				fileStream,
@@ -182,8 +212,13 @@ class StaticFile {
 			this.logRequest(file, connection, length, duration, true);
 		});
 
+		// never throw from a stream event handler, that would be an uncaught exception
 		fileStream.on("error", (error) => {
-			throw error;
+			this.api.log(`[ file @ ${connection.type}] error reading file`, "warning", {
+				to: connection.remoteIP,
+				file: file,
+				error: String(error),
+			});
 		});
 	}
 
