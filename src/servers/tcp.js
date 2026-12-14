@@ -154,7 +154,7 @@ export default class Tcp extends GenericServer {
 	sendFile(connection, error, fileStream) {
 		// if is an error response send a message with the error
 		if (error) {
-			this.server.sendMessage(connection, error, connection.messageCount);
+			this.sendMessage(connection, { error }, connection.messageCount);
 		} else {
 			// send the file to client
 			fileStream.pipe(connection.rawConnection, { end: false });

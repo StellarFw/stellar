@@ -112,6 +112,21 @@ describe("Servers: TCP", function () {
 		});
 	});
 
+	it("file requests for missing or out of public files get an error response", async () => {
+		await expect(makeSocketRequest(client1, "file does-not-exist.txt")).rejects.toMatchObject({
+			code: "010",
+		});
+
+		await expect(makeSocketRequest(client1, "file /etc/passwd")).rejects.toMatchObject({
+			code: "010",
+		});
+
+		// the server is still alive
+		await expect(makeSocketRequest(client1, "status")).resolves.toMatchObject({
+			id: "test-server",
+		});
+	});
+
 	it("single string message are treated as actions", async () => {
 		await expect(makeSocketRequest(client1, "status")).resolves.toMatchObject({
 			id: "test-server",
