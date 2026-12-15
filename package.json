@@ -71,7 +71,7 @@
 		"prettier": "^3.10.1",
 		"tough-cookie": "^4.1.4",
 		"ts-node-dev": "^2.0.0",
-		"typescript": "^5.9.3",
+		"typescript": "^6.0.3",
 		"vite": "^8.4.0",
 		"vitest": "^5.1.2"
 	},
